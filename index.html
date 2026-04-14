@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘权毅 Liu Quanyi - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F5F3ED; /* Warm paper texture */
+            --text-primary: #1A1A1A;
+            --text-secondary: #5C5C5C;
+            --accent-color: #D35400; /* Subtle rust/mechanical orange */
+            --border-color: #DCD8CE;
+            --font-serif: 'Noto Serif SC', serif;
+            --font-sans: 'Inter', sans-serif;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        /* 1. Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: none;
+            padding-bottom: 2rem;
+        }
+
+        .hero-top {
+            margin-bottom: 2rem;
+        }
+
+        .role {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .name {
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+            margin-left: -0.05em; /* Optical alignment */
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 4fr 5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .value-prop {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .hero-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .proofs-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .proofs-list li {
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .proofs-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--text-primary);
+            color: var(--bg-color);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            width: fit-content;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 2. Proof Strip */
+        .proof-strip {
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            background-color: #EFECE3;
+        }
+
+        .proof-strip-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .proof-strip-inner span.dot {
+            color: var(--accent-color);
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            margin-bottom: 4rem;
+            align-items: baseline;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+        }
+
+        /* 3. Featured Results / Selected Work */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3rem 2rem;
+        }
+
+        .work-card {
+            border-top: 2px solid var(--text-primary);
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-card:nth-child(1) { grid-column: 1 / 8; }
+        .work-card:nth-child(2) { grid-column: 8 / 13; }
+        .work-card:nth-child(3) { grid-column: 3 / 11; margin-top: 2rem;}
+
+        .work-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .work-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .work-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--text-secondary);
+        }
+
+        /* 4. Experience */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .exp-item {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .exp-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .exp-meta {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .exp-date {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-sans);
+        }
+
+        .exp-role {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-serif);
+        }
+
+        .exp-company {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .exp-details {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+        }
+
+        /* 5. About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .about-text {
+            font-size: 1.5rem;
+            line-height: 1.5;
+            font-family: var(--font-serif);
+            color: var(--text-primary);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .skill-group h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-family: var(--font-sans);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .skill-group ul {
+            list-style: none;
+        }
+
+        .skill-group li {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 6. Contact */
+        .contact-section {
+            padding: 8rem 0;
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            font-size: 1.25rem;
+        }
+
+        .contact-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-primary);
+            padding-bottom: 0.2rem;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-grid, .section-header, .exp-item, .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .work-card:nth-child(1), .work-card:nth-child(2), .work-card:nth-child(3) {
+                grid-column: 1 / -1;
+            }
+            .proof-strip-inner {
+                justify-content: center;
+            }
+            .proof-strip-inner span.dot {
+                display: none;
+            }
+            .proof-strip-inner span {
+                width: 100%;
+                text-align: center;
+                padding: 0.5rem 0;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+            .contact-links {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-top">
+                <span class="role">Vehicular Engineering & AI Development</span>
+                <h1 class="name">刘权毅</h1>
+            </div>
+            <div class="hero-grid">
+                <h2 class="value-prop">融合机械结构设计与前沿AI视觉技术的复合型工程人才，致力于构建智能化的软硬件交互体验。</h2>
+                <div class="hero-details">
+                    <ul class="proofs-list">
+                        <li>学术基石：专业排名前10% (GPA 3.4/4.0)，连续5次荣获优秀学生奖学金。</li>
+                        <li>技术驱动：熟练部署本地AI大模型 (DeepSeek, YOLOv11) 及底层硬件开发。</li>
+                        <li>国际视野：具备全英文国际化团队项目协作能力及双语工作经验。</li>
+                    </ul>
+                    <a href="#contact" class="cta-btn">Initiate Collaboration 合作邀约</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="proof-strip">
+        <div class="container proof-strip-inner">
+            <span>上海工程技术大学 大三在读</span>
+            <span class="dot">•</span>
+            <span>第四届松江大学城创客大赛 最佳创意奖</span>
+            <span class="dot">•</span>
+            <span>轻型民用无人机安全操控合格证</span>
+            <span class="dot">•</span>
+            <span>CET-4 良好 (全英文沟通能力)</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="work">
+            <div class="section-header">
+                <h2 class="section-title">Selected<br>Projects</h2>
+                <p class="section-desc">从底层硬件焊接、机械结构设计到顶层AI视觉算法与本地化模型部署的完整工程实践。</p>
+            </div>
+            
+            <div class="work-grid">
+                <div class="work-card">
+                    <div class="work-meta">
+                        <span>计算机视觉 / 跨国团队协作</span>
+                        <span>2025.10</span>
+                    </div>
+                    <h3 class="work-title">人脸与手势识别交互系统</h3>
+                    <p class="work-desc">基于 YOLOv8 的视觉读取系统，实现人物脸部和手势的精准识别与特定信息输出。运用 TensorFlow 进行程序画面优化，完成"识别-验证-交互"的完整功能闭环。项目全程采用全英文交流与 Github 敏捷开发备份。</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">YOLOv8</span>
+                        <span class="tag">TensorFlow</span>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-meta">
+                        <span>嵌入式开发 / 硬件工程</span>
+                        <span>2025.07 - 2025.08</span>
+                    </div>
+                    <h3 class="work-title">智能桌宠硬件开发</h3>
+                    <p class="work-desc">独立完成 STM32 主控、传感器及舵机驱动等电路的手工焊接与故障排查。使用 C++ 编写底层驱动与逻辑控制代码，深度优化执行效率，有效解决外设响应延迟问题。</p>
+                    <div class="tags">
+                        <span class="tag">STM32</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">硬件焊接</span>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-meta">
+                        <span>AI大模型 / 创新实验</span>
+                        <span>2025.02 - 2025.05</span>
+                    </div>
+                    <h3 class="work-title">橙卡小车视觉识别与AI部署</h3>
+                    <p class="work-desc">作为项目组长，主导基于 OPENCV 库的图像识别与计数功能开发。训练 YOLOv11 模型，置信度稳定在 83% 以上。率先完成 DeepSeek-R1-distill-Qwen-7B 及 DeepSeek-coder-v2-lite-instruct 的本地化部署与前期验证。</p>
+                    <div class="tags">
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">YOLOv11</span>
+                        <span class="tag">DeepSeek 本地部署</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="section-header">
+                <h2 class="section-title">Professional<br>Experience</h2>
+            </div>
+            
+            <div class="exp-list">
+                <div class="exp-item">
+                    <div class="exp-meta">
+                        <span class="exp-date">2025.10 - 2026.02</span>
+                        <span>上海</span>
+                    </div>
+                    <div class="exp-content">
+                        <h3 class="exp-role">机械道具设计工程师</h3>
+                        <div class="exp-company">匠笑文化传媒（上海）有限公司</div>
+                        <p class="exp-details">负责大型机械表演登高器等核心道具的结构设计优化与零部件选型。熟练运用 AutoCAD 绘制二维零件图与装配图，并借助 ANSYS 完成承重结构的有限元分析。深入现场调试设备参数，完美兼顾操作灵活性与运行稳定性，保障演出安全顺畅。</p>
+                    </div>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-meta">
+                        <span class="exp-date">2025.03</span>
+                        <span>上海</span>
+                    </div>
+                    <div class="exp-content">
+                        <h3 class="exp-role">Paddock Club Assistant</h3>
+                        <div class="exp-company">上海久事（集团）有限公司 - F1 中国大奖赛</div>
+                        <p class="exp-details">担任围场俱乐部助理，负责摆渡车调度与司机沟通。利用出色的英语口语能力，为外籍围场俱乐部会员提供高标准的翻译与引导服务，并高效协助处理现场各项突发状况。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+             <div class="section-header">
+                <h2 class="section-title">About<br>Profile</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    "我对汽车工程与人工智能的交叉领域充满热情。拥有良好的沟通协调能力与应变力，能迅速融入新环境。我正在寻找一份每周可出勤4-5天的长期实习机会，随时准备迎接新的技术挑战。"
+                </div>
+                <div class="skills-container">
+                    <div class="skill-group">
+                        <h4>工程建模</h4>
+                        <ul>
+                            <li>Solidworks</li>
+                            <li>AutoCAD</li>
+                            <li>机械制图与零部件设计</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h4>编程与AI计算</h4>
+                        <ul>
+                            <li>Python / C++</li>
+                            <li>YOLO 模型训练</li>
+                            <li>大模型本地部署</li>
+                            <li>MATLAB / Linux 操作</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h4>专业理论课程</h4>
+                        <ul>
+                            <li>汽车构造 / 汽车理论</li>
+                            <li>汽车设计 / 机械原理设计</li>
+                            <li>电子技术 / 控制理论</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h4>综合能力</h4>
+                        <ul>
+                            <li>全英文专业交流</li>
+                            <li>跨文化团队协作</li>
+                            <li>项目统筹管理 (组长经历)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2 class="contact-title">Let's build<br>something great.</h2>
+            <div class="contact-links">
+                <a href="mailto:martintrey@foxmail.com">martintrey@foxmail.com</a>
+                <a href="tel:19151565895">+86 191 5156 5895</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 刘权毅 Liu Quanyi. All rights reserved. | 车辆工程本科生 大三</p>
+        </footer>
+    </div>
+
+</body>
+</html>
